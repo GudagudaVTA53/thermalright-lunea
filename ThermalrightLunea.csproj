@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ManHinhTan</RootNamespace>
+    <AssemblyName>ThermalrightLunea</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <DebugType>none</DebugType>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Tests.cs" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="LibreHardwareMonitorLib" HintPath="lib\LibreHardwareMonitorLib.dll" Private="false" />
+    <EmbeddedResource Include="lib\*.dll;lib\PawnIO_setup.exe" LogicalName="lib/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="lunea\*" LogicalName="lunea/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="lib\licenses.txt" LogicalName="licenses.txt" />
+  </ItemGroup>
+</Project>
